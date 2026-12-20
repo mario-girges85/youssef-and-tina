@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import data from './data.json'
 import FloralBackground from './components/FloralBackground.jsx'
 import WelcomeScreen from './components/WelcomeScreen.jsx'
@@ -13,13 +13,15 @@ import EventDetailsScreen from './components/EventDetailsScreen.jsx'
 import RsvpScreen from './components/RsvpScreen.jsx'
 import StoryFrame from './components/StoryFrame.jsx'
 import BackgroundMusic from './components/BackgroundMusic.jsx'
+import StoryOpeningScreen from './components/StoryOpeningScreen.jsx'
 import { createTheme, getGuestName, getPreviousScreen } from './story.js'
 import './App.css'
 
 function App() {
-  const [screen, setScreen] = useState('welcome')
+  const [screen, setScreen] = useState('opening')
   const [messageDeleted, setMessageDeleted] = useState(false)
   const [now, setNow] = useState(0)
+  const audioRef = useRef(null)
   const guestName = getGuestName(data.story.guestFallback, window.location.search)
   const groomFirstName = data.couple.groom.split(' ')[0]
   const brideFirstName = data.couple.bride.split(' ')[0]
@@ -44,9 +46,16 @@ function App() {
   return (
     <main className={`invitation invitation--${screen}`} style={theme}>
       <FloralBackground palette={data.palette} />
-      <BackgroundMusic data={data} />
+      <BackgroundMusic data={data} audioRef={audioRef} />
+      <footer className="story-footer">{data.story.footerLabel} · {data.couple.bride.toUpperCase()} &amp; {data.couple.groom.toUpperCase()}</footer>
       <div className="screen-transition" key={screen}>
-        {screen === 'welcome' ? (
+        {screen === 'opening' ? (
+          <StoryOpeningScreen data={data} guestName={guestName} onBegin={() => {
+            const playback = audioRef.current?.play()
+            setScreen('welcome')
+            playback?.catch(() => {})
+          }} />
+        ) : screen === 'welcome' ? (
           <WelcomeScreen data={data} guestName={guestName} groomFirstName={groomFirstName} brideFirstName={brideFirstName} onOpen={() => setScreen('chat')} />
         ) : (
           <StoryFrame data={data} screen={screen} onBack={goBack}>

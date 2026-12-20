@@ -18,7 +18,7 @@ function PhotoStoryScreen({ data, onContinue }) {
         ))}
       </div>
       <p className="photo-story-ending">{data.story.galleryEnding}</p>
-      <button className="unsend-button" type="button" onClick={onContinue}>{data.story.countdownButton} →</button>
+      <button className="unsend-button photo-story-continue" type="button" onClick={onContinue}>{data.story.countdownButton} →</button>
     </section>
   )
 }

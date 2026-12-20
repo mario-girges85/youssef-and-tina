@@ -17,7 +17,8 @@ export function getPreviousScreen(screen) {
 }
 
 export function getGuestName(fallback = '', search = window.location.search) {
-  return new URLSearchParams(search).get('guest')?.trim() || fallback || ''
+  const params = new URLSearchParams(search)
+  return params.get('to')?.trim() || params.get('guest')?.trim() || fallback || ''
 }
 
 export function createTheme(palette) {

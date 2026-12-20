@@ -14,7 +14,6 @@ function StoryFrame({ data, screen, onBack, children }) {
       {screen === 'chat' && <p className="chapter-label">{data.story.chapterLabel}</p>}
       {children}
       <button className="back-link" type="button" onClick={onBack}>← {data.story.backLabel}</button>
-      <footer className="story-footer">{data.story.footerLabel} · {data.couple.bride.toUpperCase()} &amp; {data.couple.groom.toUpperCase()}</footer>
     </div>
   )
 }

@@ -22,7 +22,7 @@ function CountdownScreen({ data, now, onContinue }) {
         ))}
       </div>
       <p className="countdown-note">{data.story.countdownNote}</p>
-      <button className="unsend-button" type="button" onClick={onContinue}>{data.story.foreverButton} →</button>
+      <button className="unsend-button countdown-continue" type="button" onClick={onContinue}>{data.story.foreverButton} →</button>
     </section>
   )
 }

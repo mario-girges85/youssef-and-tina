@@ -8,7 +8,7 @@
     "dateLabel": "Thursday, 28 January 2027",
     "church": {
       "name": "St. Mary Church, Garden City",
-      "time": "[Ceremony time to be added]",
+      "time": "5:00 PM",
       "map": ""
     },
     "reception": { "name": "Tanza, October", "time": "8:00 PM", "map": "" }
@@ -33,14 +33,22 @@
   ],
   "simbaPhoto": "/images/simba.jpg",
   "music": {
-    "src": "/src/music/all_of_me.mp3",
+    "src": "/music/all_of_me.mp3",
     "autoplayAfterInteraction": true,
     "playLabel": "Play music",
     "pauseLabel": "Pause music"
   },
   "rsvpEndpoint": "",
   "story": {
-    "guestFallback": "Dear guest",
+    "guestFallback": "friend",
+    "opening": {
+      "ariaLabel": "Wedding story invitation",
+      "greetingPrefix": "Dear,",
+      "intro": "{groom} & Tina have a story to tell… secrets to reveal and surprises yet to unfold.",
+      "highlight": "You're not just invited. You're part of what happens next.",
+      "question": "Are you ready to discover what's behind it all?",
+      "buttonLabel": "Let the Story Begin"
+    },
     "typingLabel": "typing...",
     "onlineLabel": "online",
     "greetingPrefix": "Hi",
@@ -104,7 +112,7 @@
     "countdownKicker": "UNTIL WE SAY ‘I DO’",
     "countdownTitle": "The day is getting closer.",
     "countdownNote": "We can’t wait to celebrate with you.",
-    "foreverTitle": "But the story never ends.",
+    "foreverTitle": "the story never ends.",
     "foreverButton": "And then",
     "notesButton": "Read their notes",
     "notes": {
