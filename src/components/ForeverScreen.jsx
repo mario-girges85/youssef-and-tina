@@ -5,7 +5,7 @@ function ForeverScreen({ data, onContinue }) {
       <div className="forever-gallery">
         {data.photos.slice(0, 4).map((src, index) => (
           <figure className={`forever-photo forever-photo--${index + 1}`} key={src}>
-            <img src={src} alt={`Youssef and Christina, photo ${index + 1}`} onError={(event) => { event.currentTarget.style.display = 'none' }} />
+            <img src={src} alt={`${data.couple.groom} and ${data.couple.bride}, ${data.story.photoAlt} ${index + 1}`} onError={(event) => { event.currentTarget.style.display = 'none' }} />
           </figure>
         ))}
       </div>

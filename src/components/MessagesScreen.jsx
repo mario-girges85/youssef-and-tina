@@ -7,7 +7,8 @@ function MessagesScreen({ data, onContinue }) {
       <div className="notes-grid">
         <article className="love-note">
           <p className="note-route">{data.couple.groom.split(' ')[0]} <span>to</span> {data.couple.bride.split(' ')[0]}</p>
-          <p className="note-copy">{notes.groomToBride}</p>
+          <p className="note-copy note-copy--rtl" dir="rtl" lang="ar">{notes.groomToBride}</p>
+          {notes.groomToBrideAttribution && <p className="note-attribution">{notes.groomToBrideAttribution}</p>}
         </article>
         <article className="love-note">
           <p className="note-route">{data.couple.bride.split(' ')[0]} <span>to</span> {data.couple.groom.split(' ')[0]}</p>

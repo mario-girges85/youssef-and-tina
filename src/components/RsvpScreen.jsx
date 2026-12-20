@@ -1,7 +1,7 @@
 import { useState } from 'react'
 
 function RsvpScreen({ data, guestName }) {
-  const initialName = guestName === 'Dear guest' ? '' : guestName
+  const initialName = guestName === data.story.guestFallback ? '' : guestName
   const [form, setForm] = useState({ attending: 'yes', name: initialName, companions: '0', message: '' })
   const [status, setStatus] = useState('idle')
 

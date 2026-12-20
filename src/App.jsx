@@ -12,16 +12,18 @@ import GuestMessageScreen from './components/GuestMessageScreen.jsx'
 import EventDetailsScreen from './components/EventDetailsScreen.jsx'
 import RsvpScreen from './components/RsvpScreen.jsx'
 import StoryFrame from './components/StoryFrame.jsx'
+import BackgroundMusic from './components/BackgroundMusic.jsx'
+import { createTheme, getGuestName, getPreviousScreen } from './story.js'
 import './App.css'
 
 function App() {
   const [screen, setScreen] = useState('welcome')
   const [messageDeleted, setMessageDeleted] = useState(false)
   const [now, setNow] = useState(0)
-  const guestName = new URLSearchParams(window.location.search).get('guest') || 'Dear guest'
+  const guestName = getGuestName(data.story.guestFallback, window.location.search)
   const groomFirstName = data.couple.groom.split(' ')[0]
   const brideFirstName = data.couple.bride.split(' ')[0]
-  const theme = Object.fromEntries(Object.entries(data.palette).map(([name, value]) => [`--${name}`, value]))
+  const theme = createTheme(data.palette)
 
   useEffect(() => {
     let intervalId
@@ -36,28 +38,30 @@ function App() {
   }, [])
 
   function goBack() {
-    const previousScreen = { chat: 'welcome', flashback: 'chat', photos: 'flashback', countdown: 'photos', forever: 'countdown', messages: 'forever', 'guest-message': 'messages', 'event-details': 'guest-message', rsvp: 'event-details' }
-    setScreen(previousScreen[screen] || 'welcome')
+    setScreen(getPreviousScreen(screen))
   }
 
   return (
     <main className={`invitation invitation--${screen}`} style={theme}>
       <FloralBackground palette={data.palette} />
-      {screen === 'welcome' ? (
-        <WelcomeScreen data={data} guestName={guestName} groomFirstName={groomFirstName} brideFirstName={brideFirstName} onOpen={() => setScreen('chat')} />
-      ) : (
-        <StoryFrame data={data} screen={screen} onBack={goBack}>
-          {screen === 'chat' && <ChatScreen data={data} guestName={guestName} groomFirstName={groomFirstName} brideFirstName={brideFirstName} messageDeleted={messageDeleted} onUnsend={() => setMessageDeleted(true)} onContinue={() => setScreen('flashback')} />}
-          {screen === 'flashback' && <FlashbackScreen data={data} groomFirstName={groomFirstName} brideFirstName={brideFirstName} onContinue={() => setScreen('photos')} />}
-          {screen === 'photos' && <PhotoStoryScreen data={data} onContinue={() => setScreen('countdown')} />}
-          {screen === 'countdown' && <CountdownScreen data={data} now={now} onContinue={() => setScreen('forever')} />}
-          {screen === 'forever' && <ForeverScreen data={data} onContinue={() => setScreen('messages')} />}
-          {screen === 'messages' && <MessagesScreen data={data} onContinue={() => setScreen('guest-message')} />}
-          {screen === 'guest-message' && <GuestMessageScreen data={data} onContinue={() => setScreen('event-details')} />}
-          {screen === 'event-details' && <EventDetailsScreen data={data} onContinue={() => setScreen('rsvp')} />}
-          {screen === 'rsvp' && <RsvpScreen data={data} guestName={guestName} />}
-        </StoryFrame>
-      )}
+      <BackgroundMusic data={data} />
+      <div className="screen-transition" key={screen}>
+        {screen === 'welcome' ? (
+          <WelcomeScreen data={data} guestName={guestName} groomFirstName={groomFirstName} brideFirstName={brideFirstName} onOpen={() => setScreen('chat')} />
+        ) : (
+          <StoryFrame data={data} screen={screen} onBack={goBack}>
+            {screen === 'chat' && <ChatScreen data={data} guestName={guestName} groomFirstName={groomFirstName} brideFirstName={brideFirstName} messageDeleted={messageDeleted} onUnsend={() => setMessageDeleted(true)} onContinue={() => setScreen('flashback')} />}
+            {screen === 'flashback' && <FlashbackScreen data={data} groomFirstName={groomFirstName} brideFirstName={brideFirstName} onContinue={() => setScreen('photos')} />}
+            {screen === 'photos' && <PhotoStoryScreen data={data} onContinue={() => setScreen('countdown')} />}
+            {screen === 'countdown' && <CountdownScreen data={data} now={now} onContinue={() => setScreen('forever')} />}
+            {screen === 'forever' && <ForeverScreen data={data} onContinue={() => setScreen('messages')} />}
+            {screen === 'messages' && <MessagesScreen data={data} onContinue={() => setScreen('guest-message')} />}
+            {screen === 'guest-message' && <GuestMessageScreen data={data} onContinue={() => setScreen('event-details')} />}
+            {screen === 'event-details' && <EventDetailsScreen data={data} onContinue={() => setScreen('rsvp')} />}
+            {screen === 'rsvp' && <RsvpScreen data={data} guestName={guestName} />}
+          </StoryFrame>
+        )}
+      </div>
     </main>
   )
 }

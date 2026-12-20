@@ -32,9 +32,28 @@
     "/images/photo-7.jpg"
   ],
   "simbaPhoto": "/images/simba.jpg",
-  "songs": [],
+  "music": {
+    "src": "/src/music/all_of_me.mp3",
+    "autoplayAfterInteraction": true,
+    "playLabel": "Play music",
+    "pauseLabel": "Pause music"
+  },
   "rsvpEndpoint": "",
   "story": {
+    "guestFallback": "Dear guest",
+    "typingLabel": "typing...",
+    "onlineLabel": "online",
+    "greetingPrefix": "Hi",
+    "greetingEmoji": "👋",
+    "openChatLabel": "Open chat",
+    "continueButton": "Continue",
+    "chapterLabel": "A LITTLE STORY, JUST FOR YOU",
+    "backLabel": "Back",
+    "footerLabel": "MADE WITH LOVE",
+    "photoLabel": "PHOTO",
+    "photoAlt": "photo",
+    "memoryAlt": "memory",
+    "countdownUnits": ["Days", "Hours", "Minutes", "Seconds"],
     "intro": "A chat. A tiny mistake. A very good reply.",
     "wrongMessage": "Sorry, I can't make it to the wedding 😅",
     "wrongCaption": "You have sent the wrong message.",
@@ -93,9 +112,11 @@
       "continueLabel": "A note for you",
       "detailsButton": "See the wedding details",
       "guestLabel": "Youssef & Christina to you",
-      "groomToBride": "I always knew there was something beautiful in you, waiting to shine. [Add a personal line from Youssef.]",
-      "brideToGroom": "I see your kindness in all the little things, especially the way you care for your family. [Add a personal line from Christina.]",
-      "coupleToGuest": "We’re so happy to share this day with you. We’re waiting for you."
+      "groomToBride": "وإني أحبك .. أنتِ بداية روحي، وأنتِ الختام.",
+      "groomToBrideAttribution": "-محمود درويش-",
+      "brideToGroom": "Before I met you, I was like a flower that someone kept trying to grow, but no matter how hard they tried, it just wouldn’t bloom. Until you came into my life. You made me feel like the most beautiful flower I could ever imagine. And that’s why I keep every flower you bring me, because they all remind me of how much you’ve changed my life. You changed parts of me that I never thought could ever change if you weren’t in my life. I love you, my sweetest husband-to-be. And I’m absolutely sure that no one could be happier than I am right now.🥲🤍",
+
+      "coupleToGuest": "Most of you receiving this invitation have been part of our journey in one way or another throughout these past 5 years.Now, we can’t wait to have you there as we begin our forever. 🤍 We love you, and we can’t wait to celebrate this special day with you🌷"
     },
     "shrimpMessage": "Traitors, eating without me!",
     "shrimpReply": "Come back and I'll feed you the best shrimp.",
