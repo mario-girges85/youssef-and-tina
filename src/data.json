@@ -26,10 +26,13 @@
     "/images/photo-1.jpg",
     "/images/photo-2.jpg",
     "/images/photo-3.jpg",
-    "/images/photo-4.jpg",
-    "/images/photo-5.jpg",
-    "/images/photo-6.jpg",
-    "/images/photo-7.jpg"
+    "/images/photo-4.jpg"
+  ],
+  "photoStoryPhotos": [
+    "./images/extra_love.jpg",
+    "/images/extra_laugh.jpg",
+    "/images/extra_caring.jpg",
+    "/images/extra_quietness.jpg"
   ],
   "simbaPhoto": "/images/simba.jpg",
   "music": {
@@ -58,6 +61,9 @@
     "chapterLabel": "A LITTLE STORY, JUST FOR YOU",
     "backLabel": "Back",
     "footerLabel": "MADE WITH LOVE",
+    "footerLinkText": "Link studio",
+    "footerLinkUrl": "https://www.instagram.com/mario.env/",
+    "footerLogoUrl": "/link.svg",
     "photoLabel": "PHOTO",
     "photoAlt": "photo",
     "memoryAlt": "memory",
@@ -80,10 +86,10 @@
     "galleryTitle": "Shrimp?",
     "gallerySubtitle": "=Shrimp",
     "gallery": [
-      "1 Extra Love",
-      "2- Extra Tenderness",
-      "3- Extra Prudence",
-      "4- Extra Wisdom"
+      "1- Extra Love",
+      "2- Extra Laughter",
+      "3- Extra Care",
+      "4- Extra Peace"
     ],
     "galleryEnding": "And forever starts on 28 January.",
     "galleryKicker": "AND THEN…",

@@ -10,8 +10,7 @@ function PhotoStoryScreen({ data, onContinue }) {
         {data.story.gallery.map((caption, index) => (
           <article className="memory-card" key={caption}>
             <div className="memory-image">
-              <img src={data.photos[index]} alt={`${data.couple.groom} and ${data.couple.bride}, ${data.story.memoryAlt} ${index + 1}`} onError={(event) => { event.currentTarget.style.display = 'none' }} />
-              <span>{data.story.photoLabel} {String(index + 1).padStart(2, '0')}</span>
+              <img src={data.photoStoryPhotos[index]} alt={`${data.couple.groom} and ${data.couple.bride}, ${data.story.memoryAlt} ${index + 1}`} onError={(event) => { event.currentTarget.style.display = 'none' }} />
             </div>
             <p>{caption}</p>
           </article>

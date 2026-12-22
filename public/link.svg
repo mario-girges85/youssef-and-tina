@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <title>LINK abstract ribbon mark</title>
+  <desc>Transparent vector logo with intertwined burgundy and champagne-gold ribbon forms and a small four-point sparkle.</desc>
+  <defs>
+    <linearGradient id="burgundy" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#6F1728"/>
+      <stop offset="1" stop-color="#3F0D1A"/>
+    </linearGradient>
+    <linearGradient id="champagne" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F1D5A0"/>
+      <stop offset="1" stop-color="#B98245"/>
+    </linearGradient>
+  </defs>
+  <!-- Main continuous burgundy ribbon: upright stem flowing into an open loop -->
+  <path fill="url(#burgundy)" d="M337 650
+    L337 316
+    C337 248 374 192 438 158
+    L573 87
+    C591 78 612 91 612 112
+    L612 179
+    C612 190 606 201 596 207
+    L465 276
+    C435 292 419 319 419 351
+    L419 514
+    C472 459 546 408 633 378
+    C727 346 821 376 858 448
+    C901 531 850 630 750 686
+    C659 737 547 744 445 709
+    C402 694 365 673 337 650 Z
+    M419 610
+    C470 644 537 665 602 663
+    C680 661 752 626 785 576
+    C811 536 802 493 771 474
+    C735 452 682 461 624 485
+    C544 518 474 570 419 610 Z" fill-rule="evenodd"/>
+  <!-- Champagne inner ribbon / folded highlight -->
+  <path fill="url(#champagne)" d="M419 351
+    C419 319 435 292 465 276
+    L537 238
+    C559 226 585 242 585 269
+    L585 433
+    C539 451 494 479 452 513
+    L419 540 Z"/>
+  <path fill="url(#champagne)" d="M337 650
+    C365 673 402 694 445 709
+    C476 720 509 729 543 733
+    C495 706 453 673 419 635
+    L419 610
+    C391 628 363 642 337 650 Z"/>
+  <!-- Small four-point sparkle -->
+  <path fill="#B98245" d="M704 244
+    C714 284 727 297 767 307
+    C727 317 714 330 704 370
+    C694 330 681 317 641 307
+    C681 297 694 284 704 244 Z"/>
+</svg>
