@@ -49,6 +49,9 @@ function RsvpScreen({ data, guestName }) {
               : data.story.rsvpDeclineThanks.replace("{name}", form.name)}
           </h2>
           {form.attending === "yes" && <p>{data.story.rsvpClosing}</p>}
+          <p className="rsvp-sweet-dreams">
+            - Sweet dreams for the little kids -
+          </p>
         </div>
       ) : (
         <form className="rsvp-form" onSubmit={submit}>

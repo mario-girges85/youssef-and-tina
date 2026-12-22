@@ -31,6 +31,13 @@ function App() {
   const theme = createTheme(data.palette);
 
   useEffect(() => {
+    // Warm both galleries while the guest moves through the earlier story screens.
+    [...(data.photoStoryPhotos ?? []), ...(data.photos ?? [])].forEach((src) => {
+      const image = new Image();
+      image.decoding = "async";
+      image.src = src;
+    });
+
     let intervalId;
     const timeoutId = window.setTimeout(() => {
       setNow(Date.now());
