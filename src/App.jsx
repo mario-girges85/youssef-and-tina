@@ -32,11 +32,13 @@ function App() {
 
   useEffect(() => {
     // Warm both galleries while the guest moves through the earlier story screens.
-    [...(data.photoStoryPhotos ?? []), ...(data.photos ?? [])].forEach((src) => {
-      const image = new Image();
-      image.decoding = "async";
-      image.src = src;
-    });
+    [...(data.photoStoryPhotos ?? []), ...(data.photos ?? [])].forEach(
+      (src) => {
+        const image = new Image();
+        image.decoding = "async";
+        image.src = src;
+      },
+    );
 
     let intervalId;
     const timeoutId = window.setTimeout(() => {
@@ -58,9 +60,6 @@ function App() {
       <FloralBackground palette={data.palette} />
       <BackgroundMusic data={data} audioRef={audioRef} />
       <footer className="story-footer">
-        <span className="footer-couple">
-          {data.couple.groom} &amp; {data.couple.bride}
-        </span>
         <span className="footer-credit">
           {data.story.footerLabel} by{" "}
           <img className="footer-logo" src={data.story.footerLogoUrl} alt="" />{" "}
