@@ -111,7 +111,7 @@ button { font: inherit; cursor: pointer; }
 .couple-name { color: var(--brown); font-size: 14px; font-weight: 600; }
 .chat-status { margin-top: 2px; color: var(--olive); font-size: 11px; }
 .greeting { align-self: flex-start; margin: 0 0 26px 9%; padding: 13px 17px; border-radius: 16px 16px 16px 5px; background: color-mix(in srgb, var(--yellow) 23%, var(--paper)); box-shadow: 0 5px 14px color-mix(in srgb, var(--brown) 8%, transparent); color: var(--brown); font-size: 13px; }
-.welcome-card h1 { max-width: 450px; margin: 0; color: var(--burgundy); font: 400 clamp(44px, 8.5vw, 68px)/.99 var(--font-display); letter-spacing: -.025em; }
+.welcome-card h1 { max-width: 450px; margin: auto; color: var(--burgundy); font: 400 clamp(44px, 8.5vw, 68px)/.99 var(--font-display); letter-spacing: -.025em; text-align: center; }
 .hint { margin: 38px 0 12px; color: var(--olive); font-size: 11px; letter-spacing: .02em; }
 .open-chat, .unsend-button { min-width: 135px; padding: 12px 20px; border: 1px solid color-mix(in srgb, var(--yellow) 75%, var(--pink)); border-radius: 1px; background: transparent; color: var(--burgundy); transition: background .2s, color .2s; }
 .open-chat { display: inline-flex; align-items: center; justify-content: center; gap: 16px; font-size: 12px; }
@@ -132,20 +132,35 @@ button:focus-visible { outline: 2px solid var(--olive); outline-offset: 3px; }
 .footer-logo { width: 14px; height: 14px; margin: 0 2px; object-fit: contain; vertical-align: -3px; }
 
 /* Chat interaction */
-.message-card { display: flex; width: min(100%, 450px); min-height: min(485px, 66dvh); flex: 1 1 auto; flex-direction: column; border: 1px solid color-mix(in srgb, var(--brown) 14%, transparent); background: #fffdf8; box-shadow: 0 15px 35px color-mix(in srgb, var(--brown) 9%, transparent); }
+.message-card { position: relative; display: flex; width: min(100%, 450px); min-height: min(485px, 66dvh); flex: 1 1 auto; flex-direction: column; border: 1px solid color-mix(in srgb, var(--brown) 14%, transparent); background: #fffdf8; box-shadow: 0 15px 35px color-mix(in srgb, var(--brown) 9%, transparent); }
 .message-header { display: flex; min-height: 62px; align-items: center; gap: 11px; padding: 0 16px; background: var(--burgundy); color: var(--paper); }
-.message-avatar { width: 32px; height: 32px; background: color-mix(in srgb, var(--paper) 88%, var(--yellow)); color: var(--burgundy); font: 16px var(--font-display); }
+.message-avatar { width: 32px; height: 32px; overflow: hidden; border-radius: 50%; background: color-mix(in srgb, var(--paper) 88%, var(--yellow)); color: var(--burgundy); font: 16px var(--font-display); }
+.message-avatar img { display: block; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; object-position: center; }
 .message-header b, .message-header small { display: block; }
 .message-header b { font-size: 12px; font-weight: 600; }
 .message-header small { margin-top: 2px; font-size: 9px; opacity: .8; }
 .more-dots { margin-left: auto; font-size: 12px; letter-spacing: 2px; }
 .message-body { display: flex; flex: 1; padding: 18px 16px 16px; flex-direction: column; align-items: stretch; }
+.message-body--blurred { filter: blur(4px); pointer-events: none; }
+.chat-compose { align-self: stretch; margin-top: auto; padding: 12px; border: 1px solid #eadfd2; border-radius: 20px; background: #fff; color: #96877e; text-align: left; }
+.delete-message { border: 0; cursor: pointer; }
+.chat-reveal { position: absolute; inset: 62px 0 0; display: flex; padding: 28px; flex-direction: column; align-items: center; justify-content: center; background: #fffdf8b8; text-align: center; }
+.chat-reveal p { color: var(--burgundy); font: italic 19px/1.35 var(--font-display); }
 .guest-label { margin: 0 8px 6px; color: var(--olive); font-size: 8px; letter-spacing: .1em; text-align: right; }
+.reply-sender { align-self: flex-start; margin: 0 8px 6px; text-align: left; }
+.message-body > .guest-label:not(:first-child) { margin-top: 7px; }
+.chat-state-label { align-self: flex-end; margin: 3px 8px 8px; color: var(--olive); font-size: 10px; letter-spacing: .04em; }
 .wrong-message { align-self: flex-end; max-width: 79%; padding: 12px 14px; border-radius: 14px 14px 4px 14px; background: color-mix(in srgb, var(--pink) 40%, #fffdf8); box-shadow: 0 3px 10px color-mix(in srgb, var(--brown) 8%, transparent); color: var(--brown); font-size: 12px; }
 .message-caption, .message-subtitle { text-align: center; }
 .message-caption { margin: 18px 0 0; color: var(--burgundy); font-size: 10px; }
 .message-subtitle { margin: 8px 0; color: var(--burgundy); font: italic 17px var(--font-display); }
 .reply-bubble { align-self: flex-start; max-width: 83%; padding: 13px 14px; border-radius: 14px 14px 14px 4px; background: color-mix(in srgb, var(--yellow) 16%, #fffdf8); color: var(--brown); font: 16px/1.3 var(--font-display); }
+.chat-message { margin-bottom: 13px; animation: chat-message-enter 360ms cubic-bezier(.2,.7,.25,1) both; }
+.delete-warning { align-self: center; display: inline-flex; align-items: center; gap: 8px; margin: 7px 0 12px; padding: 11px 15px; border: 1px solid #c47755; border-radius: 7px; background: #fff3e8; box-shadow: 0 3px 9px #5b40381a; color: #8b442f; font-size: 11px; font-weight: 600; }
+.delete-warning span { font-size: 14px; }
+.delete-warning:hover { background: #fbe4d5; }
+@keyframes chat-message-enter { from { opacity: 0; transform: translateY(9px) scale(.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@media (prefers-reduced-motion: reduce) { .chat-message { animation: none; } }
 .short-reply { margin-top: 7px; padding: 11px 13px; font: 11px/1.35 var(--font-body); }
 .message-body h2 { margin: 20px 0 14px; color: var(--burgundy); font: 400 22px var(--font-display); text-align: center; }
 .message-hint { margin: 12px 0; color: var(--olive); font-size: 10px; text-align: center; }
@@ -236,3 +251,23 @@ button:focus-visible { outline: 2px solid var(--olive); outline-offset: 3px; }
 .event-details-screen{display:flex;width:100%;min-height:500px;margin:auto;padding:30px 0;flex-direction:column;align-items:center;justify-content:center;animation:appear .45s ease both;text-align:center}.event-kicker,.rsvp-kicker{margin:0 0 12px;color:var(--olive);font-size:9px;letter-spacing:.18em}.event-details-screen h1,.rsvp-screen h1{margin:0;color:var(--burgundy);font:400 clamp(38px,6vw,56px)/1.05 var(--font-display)}.event-date{margin:12px 0 24px;color:var(--brown);font:italic 19px var(--font-display)}.event-cards{display:grid;width:min(100%,760px);grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.event-detail-card{padding:25px 20px;border:1px solid color-mix(in srgb,var(--yellow) 65%,transparent);background:color-mix(in srgb,var(--paper) 85%,white);text-align:center}.event-flower{color:var(--pink);font-size:21px}.event-card-kicker{margin:8px 0;color:var(--olive);font-size:10px;letter-spacing:.14em;text-transform:uppercase}.event-detail-card h2{margin:8px 0;color:var(--burgundy);font:400 28px/1.05 var(--font-display)}.event-time{margin:10px 0 18px;color:var(--brown);font-size:13px}.directions-link{display:inline-block;padding:10px 16px;border:1px solid color-mix(in srgb,var(--yellow) 75%,var(--pink));color:var(--burgundy);font-size:11px;text-decoration:none}.directions-link:hover{background:var(--burgundy);color:var(--paper)}.event-details-screen>.unsend-button{margin-top:26px}.rsvp-screen{display:flex;width:min(100%,620px);min-height:520px;margin:auto;padding:28px 0;flex-direction:column;align-items:center;justify-content:center;animation:appear .45s ease both}.rsvp-form{width:min(100%,500px);margin-top:20px}.attendance-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 18px;padding:0;border:0}.attendance-options legend{width:100%;margin-bottom:8px;color:var(--olive);font-size:11px}.attendance-options label{display:flex;min-height:44px;align-items:center;justify-content:center;gap:7px;padding:8px;border:1px solid color-mix(in srgb,var(--yellow) 60%,transparent);color:var(--brown);font-size:11px;cursor:pointer}.attendance-options label.chosen{border-color:var(--olive);background:color-mix(in srgb,var(--olive) 9%,var(--paper))}.attendance-options input{accent-color:var(--olive)}.form-field{display:block;margin:13px 0;color:var(--olive);font-size:11px}.form-field>span{opacity:.75}.form-field input,.form-field textarea{display:block;width:100%;margin-top:6px;padding:11px 12px;border:1px solid color-mix(in srgb,var(--yellow) 65%,transparent);border-radius:0;background:color-mix(in srgb,var(--paper) 80%,white);color:var(--brown);font:14px var(--font-body)}.form-field textarea{resize:vertical}.rsvp-form>.unsend-button{display:block;margin:20px auto 0}.form-feedback{color:var(--burgundy);font-size:11px;text-align:center}.rsvp-confirmation{width:min(100%,480px);margin-top:30px;padding:30px 22px;border:1px solid color-mix(in srgb,var(--yellow) 65%,transparent);background:color-mix(in srgb,var(--paper) 80%,white);text-align:center}.rsvp-confirmation>span{color:var(--pink);font-size:28px}.rsvp-confirmation h2{color:var(--burgundy);font:400 28px/1.15 var(--font-display)}.rsvp-confirmation p{color:var(--olive);font:italic 18px var(--font-display)}.guest-note-continue{margin:30px auto 0}@media(max-width:600px){.event-cards{grid-template-columns:1fr;gap:12px}.event-details-screen{min-height:0;padding:28px 0}.event-detail-card{padding:20px 16px}.rsvp-screen{min-height:0;padding:28px 0}.attendance-options label{font-size:10px}}
 
 .rsvp-confirmation .rsvp-sweet-dreams { margin-bottom: 0; color: #c62828; font: italic 16px/1.4 var(--font-display); }
+.rsvp-confirmation .rsvp-sweet-dreams { padding: 12px 14px; border: 2px solid #9d3434; background: #fff0eb; color: #8a2020; font: 800 17px/1.35 var(--font-body); }
+.rsvp-dress-code { margin-top: 22px; padding-top: 15px; border-top: 1px solid color-mix(in srgb, var(--yellow) 65%, transparent); }
+.rsvp-dress-code h3 { margin: 0 0 12px; color: var(--burgundy); font: 400 24px var(--font-display); }
+.rsvp-dress-row { display: flex; align-items: center; justify-content: center; gap: 12px; }
+.rsvp-dress-row p, .rsvp-women-colors { display: flex; width: min(100%, 390px); margin: 9px auto; padding: 12px 15px; flex-direction: column; gap: 6px; border: 1px solid color-mix(in srgb, var(--yellow) 48%, transparent); background: color-mix(in srgb, var(--paper) 72%, white); color: var(--brown); font-size: 12px; }
+.rsvp-dress-row p > span, .rsvp-women-colors > span { color: var(--brown); font: 12px/1.4 var(--font-body); }
+.rsvp-dress-row strong, .rsvp-women-colors strong { color: var(--burgundy); font: 600 11px var(--font-body); letter-spacing: .12em; text-transform: uppercase; }
+.dress-code-swatches { display: flex; justify-content: center; gap: 12px; margin-top: 10px; }
+.dress-code-swatch { display: flex; min-width: 42px; flex-direction: column; align-items: center; gap: 5px; }
+.dress-code-swatches i { width: 22px; height: 22px; border: 2px solid #fff; border-radius: 50%; box-shadow: 0 0 0 1px #5b403833; }
+.dress-code-swatch small { color: var(--brown); font-size: 8px; }
+.dress-code-screen { display: flex; width: min(100%, 650px); min-height: 500px; margin: auto; padding: 30px 12px; flex-direction: column; align-items: center; justify-content: center; animation: appear .45s ease both; text-align: center; }
+.dress-code-screen h1 { margin: 0 0 18px; color: var(--burgundy); font: 400 clamp(38px, 6vw, 56px)/1.05 var(--font-display); }
+.dress-code-no-kids, .dress-code-thanks { color: var(--brown); font: italic 18px/1.4 var(--font-display); }
+.dress-code-card { width: min(100%, 480px); margin: 14px 0; padding: 24px; border: 1px solid color-mix(in srgb, var(--yellow) 65%, transparent); background: color-mix(in srgb, var(--paper) 85%, white); }
+.dress-code-card h2 { margin: 0 0 18px; color: var(--burgundy); font: 400 30px var(--font-display); }
+.dress-code-card p { display: flex; margin: 12px 0; flex-direction: column; gap: 5px; color: var(--brown); font-size: 13px; }
+.dress-code-card p strong { color: var(--olive); font-size: 10px; letter-spacing: .12em; text-transform: uppercase; }
+.dress-code-swatches { display: flex; justify-content: center; gap: 10px; margin-top: 20px; }
+.dress-code-swatches i { width: 25px; height: 25px; border: 2px solid #fff; border-radius: 50%; box-shadow: 0 0 0 1px #5b403833; }

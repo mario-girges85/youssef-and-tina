@@ -145,9 +145,7 @@ function App() {
                 onContinue={() => setScreen("rsvp")}
               />
             )}
-            {screen === "rsvp" && (
-              <RsvpScreen data={data} guestName={guestName} />
-            )}
+            {screen === "rsvp" && <RsvpScreen data={data} guestName={guestName} />}
           </StoryFrame>
         )}
       </div>

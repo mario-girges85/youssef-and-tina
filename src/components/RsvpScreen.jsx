@@ -39,19 +39,45 @@ function RsvpScreen({ data, guestName }) {
   return (
     <section className="rsvp-screen" aria-label="RSVP form">
       <p className="rsvp-kicker">{data.story.rsvpKicker}</p>
-      <h1>{data.story.rsvpTitle}</h1>
       {status === "sent" ? (
         <div className="rsvp-confirmation" role="status">
           <span aria-hidden="true">✿</span>
           <h2>
             {form.attending === "yes"
-              ? data.story.rsvpThanks
+              ? "Message sent."
               : data.story.rsvpDeclineThanks.replace("{name}", form.name)}
           </h2>
           {form.attending === "yes" && <p>{data.story.rsvpClosing}</p>}
           <p className="rsvp-sweet-dreams">
-            - Sweet dreams for the little kids -
+            Children are not permitted at the wedding.
           </p>
+          <section className="rsvp-dress-code" aria-label="Dress code">
+            <h3>Dress code</h3>
+            <div className="rsvp-dress-row">
+              <p>
+                <strong>For men</strong>
+                <span>Please wear formal attire.</span>
+              </p>
+            </div>
+            <div className="rsvp-women-colors">
+              <strong>For women</strong>
+              <span>Please wear one of these colors:</span>
+              <div className="dress-code-swatches" aria-label="Pink, olive, burgundy, yellow, and brown">
+              {[
+                ["Pink", "var(--pink)"],
+                ["Olive", "var(--olive)"],
+                ["Burgundy", "var(--burgundy)"],
+                ["Yellow", "var(--yellow)"],
+                ["Brown", "var(--brown)"],
+              ].map(([name, color]) => (
+                <span className="dress-code-swatch" key={name}>
+                  <i style={{ background: color }} />
+                  <small>{name}</small>
+                </span>
+              ))}
+              </div>
+            </div>
+          </section>
         </div>
       ) : (
         <form className="rsvp-form" onSubmit={submit}>
